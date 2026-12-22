@@ -428,7 +428,7 @@ require("lazy").setup({
         config = function()
             require('mason').setup({})
             require('mason-lspconfig').setup({
-                ensure_installed = { 'lua_ls', 'eslint' },
+                ensure_installed = { 'lua_ls', 'ts_ls', 'eslint' },
                 automatic_installation = true,
             })
 
@@ -463,27 +463,13 @@ require("lazy").setup({
                 },
             })
 
-            -- Rust-based TypeScript Language Server (from crates.io)
-            -- Install with: cargo install typescript-language-server
-            vim.lsp.config('typescript_ls', {
-                cmd = { 'typescript-language-server', '--stdio' },
-                filetypes = { 'typescript', 'typescriptreact', 'javascript', 'javascriptreact' },
-                root_dir = function(bufnr, callback)
-                    local fname = vim.api.nvim_buf_get_name(bufnr)
-                    if fname == '' then
-                        callback(nil)
-                        return
-                    end
-                    local root = vim.fs.find({ 'package.json', 'tsconfig.json', 'jsconfig.json' }, { upward = true, path = fname })[1]
-                    callback(root and vim.fs.dirname(root) or vim.fs.dirname(fname))
-                end,
-                single_file_support = true,
-            })
+            -- TypeScript Language Server (managed by Mason)
+            vim.lsp.config('ts_ls', {})
 
             vim.lsp.config('eslint', {})
 
             -- Enable servers
-            vim.lsp.enable({ 'lua_ls', 'typescript_ls', 'eslint' })
+            vim.lsp.enable({ 'lua_ls', 'ts_ls', 'eslint' })
 
             -- Completion setup
             local cmp = require('cmp')
