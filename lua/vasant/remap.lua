@@ -24,11 +24,13 @@ vim.keymap.set("n", "<leader>q", "<cmd>q<CR>", { desc = "Quit" })
 vim.keymap.set("n", "<leader>h", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
 vim.keymap.set("n", "<C-s>", "<cmd>w<CR>", { desc = "Save file" })
 
--- Better window navigation
-vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Navigate to left window" })
-vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Navigate to bottom window" })
-vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Navigate to top window" })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Navigate to right window" })
+-- Better window navigation (using Alt to avoid harpoon conflict)
+vim.keymap.set("n", "<M-h>", "<C-w>h", { desc = "Navigate to left window" })
+vim.keymap.set("n", "<M-j>", "<C-w>j", { desc = "Navigate to bottom window" })
+vim.keymap.set("n", "<M-k>", "<C-w>k", { desc = "Navigate to top window" })
+vim.keymap.set("n", "<M-l>", "<C-w>l", { desc = "Navigate to right window" })
+
+-- Also keep default <C-w>h/j/k/l as backup
 
 -- Window management
 vim.keymap.set("n", "<leader>sv", "<cmd>vsplit<CR>", { desc = "Split vertically" })
@@ -75,11 +77,11 @@ vim.keymap.set("n", "<leader>f", function() vim.lsp.buf.format() end, { desc = "
 -- Terminal
 vim.keymap.set("n", "<leader>t", "<cmd>ToggleTerm<CR>", { desc = "Toggle terminal" })
 vim.keymap.set("t", "<C-\\>", "<cmd>ToggleTerm<CR>", { desc = "Toggle terminal" })
--- Terminal navigation
-vim.keymap.set("t", "<C-h>", "<C-\\><C-n><C-w>h", { desc = "Navigate left in terminal" })
-vim.keymap.set("t", "<C-j>", "<C-\\><C-n><C-w>j", { desc = "Navigate down in terminal" })
-vim.keymap.set("t", "<C-k>", "<C-\\><C-n><C-w>k", { desc = "Navigate up in terminal" })
-vim.keymap.set("t", "<C-l>", "<C-\\><C-n><C-w>l", { desc = "Navigate right in terminal" })
+-- Terminal navigation (using Alt to avoid harpoon conflict)
+vim.keymap.set("t", "<M-h>", "<C-\\><C-n><C-w>h", { desc = "Navigate left in terminal" })
+vim.keymap.set("t", "<M-j>", "<C-\\><C-n><C-w>j", { desc = "Navigate down in terminal" })
+vim.keymap.set("t", "<M-k>", "<C-\\><C-n><C-w>k", { desc = "Navigate up in terminal" })
+vim.keymap.set("t", "<M-l>", "<C-\\><C-n><C-w>l", { desc = "Navigate right in terminal" })
 
 -- Undotree
 vim.keymap.set("n", "<leader>u", vim.cmd.UndotreeToggle, { desc = "Toggle undotree" })
@@ -108,4 +110,4 @@ vim.keymap.set("n", "<C-S-N>", function() harpoon:list():next() end)
 -- file open commands 
 vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
 vim.keymap.set("n", "<leader>o", "<cmd>Oil<CR>", { desc = "Open Files" })
-vim.keymap.set('n', '<leader> e', require("oil").toggle_float)
+vim.keymap.set('n', '<leader>e', require("oil").toggle_float, { desc = "Toggle oil float" })
