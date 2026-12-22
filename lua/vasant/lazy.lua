@@ -44,14 +44,18 @@ require("lazy").setup({
         },
     },
 
-    --Colors
-{
-    "vague-theme/vague.nvim",
-    priority = 1000,
-    config = function()
-        vim.cmd.colorscheme("vague")
-    end,
-},
+    -- Colors
+    {
+        "ellisonleao/gruvbox.nvim",
+        priority = 1000,
+        config = function()
+            vim.o.background = "dark"
+            require("gruvbox").setup({
+                contrast = "soft",
+            })
+            vim.cmd.colorscheme("gruvbox")
+        end,
+    },
     -- Status Line
     {
         "nvim-lualine/lualine.nvim",
@@ -59,7 +63,7 @@ require("lazy").setup({
         config = function()
             require("lualine").setup({
                 options = {
-                    theme = "poimandres",
+                    theme = "gruvbox",
                     component_separators = { left = "|", right = "|" },
                     section_separators = { left = "", right = "" },
                 },
@@ -374,12 +378,14 @@ require("lazy").setup({
     -- Navigation
     {
         "ThePrimeagen/harpoon",
+        branch = "harpoon2",
         dependencies = { "nvim-lua/plenary.nvim" },
         config = function()
             require("harpoon").setup({})
         end,
     },
 
+   
     -- Git
     {
         "tpope/vim-fugitive",
