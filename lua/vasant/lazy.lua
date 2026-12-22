@@ -411,90 +411,72 @@ require("lazy").setup({
         end,
     },
 
-    -- LSP and Completion
+    -- LSP and Completion (native Neovim 0.11+ API)
     {
-        'VonHeikemen/lsp-zero.nvim',
-
-
-        branch = 'v3.x',
-        lazy = false,
-        priority = 500,
+        'neovim/nvim-lspconfig',
         dependencies = {
-            -- LSP Support
-            { 'neovim/nvim-lspconfig' },
-            { 'williamboman/mason.nvim' },
-            { 'williamboman/mason-lspconfig.nvim' },
-
-            -- Autocompletion
+            { 'williamboman/mason.nvim', config = true },
+            'williamboman/mason-lspconfig.nvim',
             { 'hrsh7th/nvim-cmp' },
             { 'hrsh7th/cmp-nvim-lsp' },
             { 'hrsh7th/cmp-buffer' },
             { 'hrsh7th/cmp-path' },
             { 'saadparwaiz1/cmp_luasnip' },
-            { 'hrsh7th/cmp-nvim-lua' },
-
-            -- Snippets
             { 'L3MON4D3/LuaSnip' },
             { 'rafamadriz/friendly-snippets' },
         },
         config = function()
-            -- Initialize Mason first
             require('mason').setup({})
             require('mason-lspconfig').setup({
-                ensure_installed = {
-                    'lua_ls',
-                    'ts_ls',
-                    'eslint',
-                },
-                handlers = {
-                    require('lsp-zero').default_setup,
-                }
+                ensure_installed = { 'lua_ls', 'ts_ls', 'eslint' },
+                automatic_installation = true,
             })
 
-            -- LSP Setup
-            local lsp_zero = require('lsp-zero')
-            lsp_zero.preset("recommended")
+            -- LSP keymaps (attached to all servers)
+            vim.api.nvim_create_autocmd('LspAttach', {
+                group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
+                callback = function(event)
+                    local map = function(keys, func, desc)
+                        vim.keymap.set('n', keys, func, { buffer = event.buf, desc = 'LSP: ' .. desc })
+                    end
+                    map('gd', vim.lsp.buf.definition, 'Go to definition')
+                    map('gr', vim.lsp.buf.references, 'Go to references')
+                    map('K', vim.lsp.buf.hover, 'Hover')
+                    map('<leader>ca', vim.lsp.buf.code_action, 'Code action')
+                    map('<leader>rn', vim.lsp.buf.rename, 'Rename')
+                    map('<leader>d', vim.diagnostic.open_float, 'Diagnostics')
+                    map('[d', vim.diagnostic.goto_prev, 'Prev diagnostic')
+                    map(']d', vim.diagnostic.goto_next, 'Next diagnostic')
+                    map('<leader>f', vim.lsp.buf.format, 'Format')
+                    map('<leader>vws', vim.lsp.buf.workspace_symbol, 'Workspace symbols')
+                    map('<C-h>', vim.lsp.buf.signature_help, 'Signature help', { 'i', 'n' })
+                end,
+            })
 
-            lsp_zero.on_attach(function(client, bufnr)
-                -- LSP keybindings
-                local opts = { buffer = bufnr, remap = false }
-                vim.keymap.set("n", "gd", function() vim.lsp.buf.definition() end, opts)
-                vim.keymap.set("n", "K", function() vim.lsp.buf.hover() end, opts)
-                vim.keymap.set("n", "<leader>vws", function() vim.lsp.buf.workspace_symbol() end, opts)
-                vim.keymap.set("n", "<leader>vd", function() vim.diagnostic.open_float() end, opts)
-                vim.keymap.set("n", "[d", function() vim.diagnostic.goto_next() end, opts)
-                vim.keymap.set("n", "]d", function() vim.diagnostic.goto_prev() end, opts)
-                vim.keymap.set("n", "<leader>vca", function() vim.lsp.buf.code_action() end, opts)
-                vim.keymap.set("n", "<leader>vrr", function() vim.lsp.buf.references() end, opts)
-                vim.keymap.set("n", "<leader>vrn", function() vim.lsp.buf.rename() end, opts)
-                vim.keymap.set("i", "<C-h>", function() vim.lsp.buf.signature_help() end, opts)
-            end)
-
-            -- Configure lua language server for neovim
-            --require('lspconfig').lua_ls.setup(lsp_zero.nvim_lua_ls())
-            vim.lsp.config.lua_ls = {
+            -- Server configurations using new vim.lsp.config API
+            vim.lsp.config('lua_ls', {
                 settings = {
                     Lua = {
-                        diagnostics = {
-                            global = { "vim" },
-                            workspace = { checkThirdParty = false, },
-                        },
+                        diagnostics = { globals = { 'vim' } },
+                        workspace = { checkThirdParty = false },
                     },
                 },
-            }
-            vim.lsp.enable('lua_ls')
-            -- Completion Setup
-            local cmp = require('cmp')
-            local cmp_select = { behavior = cmp.SelectBehavior.Select }
+            })
 
-            -- Load snippets
+            vim.lsp.config('ts_ls', {})
+            vim.lsp.config('eslint', {})
+
+            -- Enable servers
+            vim.lsp.enable({ 'lua_ls', 'ts_ls', 'eslint' })
+
+            -- Completion setup
+            local cmp = require('cmp')
+            local luasnip = require('luasnip')
             require('luasnip.loaders.from_vscode').lazy_load()
 
             cmp.setup({
                 snippet = {
-                    expand = function(args)
-                        require('luasnip').lsp_expand(args.body)
-                    end,
+                    expand = function(args) luasnip.lsp_expand(args.body) end,
                 },
                 window = {
                     completion = cmp.config.window.bordered(),
@@ -506,32 +488,21 @@ require("lazy").setup({
                     { name = 'buffer' },
                     { name = 'path' },
                 },
-                formatting = lsp_zero.cmp_format(),
                 mapping = cmp.mapping.preset.insert({
-                    ['<C-p>'] = cmp.mapping.select_prev_item(cmp_select),
-                    ['<C-n>'] = cmp.mapping.select_next_item(cmp_select),
+                    ['<C-p>'] = cmp.mapping.select_prev_item(),
+                    ['<C-n>'] = cmp.mapping.select_next_item(),
                     ['<C-y>'] = cmp.mapping.confirm({ select = true }),
                     ['<CR>'] = cmp.mapping.confirm({ select = true }),
                     ['<C-Space>'] = cmp.mapping.complete(),
                     ['<Tab>'] = cmp.mapping(function(fallback)
-                        local luasnip = require('luasnip')
-                        if cmp.visible() then
-                            cmp.select_next_item()
-                        elseif luasnip.expand_or_jumpable() then
-                            luasnip.expand_or_jump()
-                        else
-                            fallback()
-                        end
+                        if cmp.visible() then cmp.select_next_item()
+                        elseif luasnip.expand_or_jumpable() then luasnip.expand_or_jump()
+                        else fallback() end
                     end, { 'i', 's' }),
                     ['<S-Tab>'] = cmp.mapping(function(fallback)
-                        local luasnip = require('luasnip')
-                        if cmp.visible() then
-                            cmp.select_prev_item()
-                        elseif luasnip.jumpable(-1) then
-                            luasnip.jump(-1)
-                        else
-                            fallback()
-                        end
+                        if cmp.visible() then cmp.select_prev_item()
+                        elseif luasnip.jumpable(-1) then luasnip.jump(-1)
+                        else fallback() end
                     end, { 'i', 's' }),
                 }),
             })

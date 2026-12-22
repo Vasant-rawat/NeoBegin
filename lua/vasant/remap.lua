@@ -1,19 +1,10 @@
 vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
 
 
----Use to replace a selected word with the new one
-vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
-
-
 -- THIS KEYBINDING HELPS TO MOVE A LINE OF SELECTED CODE USING J AND K J FOR downwarsd
 -- direction and K for upward direction
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv") --
-
---To format lsp buffer
-vim.keymap.set("n", "<leader>f", function()
-    vim.lsp.buf.format()
-end, { desc = "Format buffer" })
 
 -- Set leader key to space
 vim.g.mapleader = " "
@@ -72,7 +63,6 @@ vim.keymap.set("n", "<leader>rn", function() vim.lsp.buf.rename() end, { desc = 
 vim.keymap.set("n", "<leader>d", function() vim.diagnostic.open_float() end, { desc = "Show diagnostics" })
 vim.keymap.set("n", "[d", function() vim.diagnostic.goto_prev() end, { desc = "Previous diagnostic" })
 vim.keymap.set("n", "]d", function() vim.diagnostic.goto_next() end, { desc = "Next diagnostic" })
-vim.keymap.set("n", "<leader>f", function() vim.lsp.buf.format() end, { desc = "Format buffer" })
 
 -- Terminal
 vim.keymap.set("n", "<leader>t", "<cmd>ToggleTerm<CR>", { desc = "Toggle terminal" })
