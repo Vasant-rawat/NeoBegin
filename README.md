@@ -25,15 +25,18 @@
 
 - **Plugin Management**: Managed by `lazy.nvim` (Modern and fast plugin manager)
 - **Autocompletion**: Powered by `nvim-cmp` with `LuaSnip`
-- **File Navigation**: `neo-tree` and `telescope.nvim`
-- **Syntax Highlighting**: `nvim-treesitter`
+- **File Navigation**: `oil.nvim` and `telescope.nvim` + `fff.nvim` (fast fuzzy finder)
+- **Syntax Highlighting**: `nvim-treesitter` (main branch)
 - **Git Integration**: `vim-fugitive`
-- **LSP Support**: `nvim-lspconfig` with `mason.nvim` and `lsp-zero.nvim`
+- **LSP Support**: Native Neovim 0.11+ `vim.lsp.config` with `mason.nvim` (no lsp-zero)
 - **Terminal Integration**: `toggleterm.nvim`
 - **Undo History**: `undotree`
-- **Modern UI**: `tokyonight.nvim` theme with `lualine.nvim` and `bufferline.nvim`
+- **Quick File Marks**: `harpoon` v2
+- **Modern UI**: `gruvbox.nvim` theme with `lualine.nvim` and `bufferline.nvim`
 - **Indent Guides**: `indent-blankline.nvim` for better code readability
 - **Color Highlighting**: `nvim-colorizer.lua` for CSS and color codes
+- **Smear Cursor**: `smear-cursor.nvim` for smooth cursor animation
+- **Flutter Support**: `flutter-tools.nvim`
 
 ## ⚡ Quick Start
 
@@ -66,46 +69,129 @@
     :checkhealth
     ```
 
+6. **Patch harpoon** (required fix for Neovim):
+    ```bash
+    sed -i 's/BufModifiedSet/ModifiedSet/g' ~/.local/share/nvim/lazy/harpoon/lua/harpoon/ui.lua
+    ```
+
 ## 🎹 Keybindings
 
-### Navigation
-- **File Explorer**: `<leader>e` to toggle `neo-tree`
-- **Find Files**: `<leader>ff` to open `telescope.nvim` file finder
-- **Live Grep**: `<leader>fg` to search text in files
-- **Buffers**: `<leader>fb` to list open buffers
-- **Help Tags**: `<leader>fh` to find help tags
-- **Recent Files**: `<leader>fr` to find recently opened files
+### Leader Key: `<Space>`
 
-### Git
-- **Git Status**: `<leader>gs` to open `vim-fugitive` Git status
-- **Git Blame**: `<leader>gb` to show Git blame
-- **Git Diff**: `<leader>gd` to show Git diff
+### File Navigation
+| Key | Action |
+|-----|--------|
+| `<leader>e` | Toggle oil.nvim (file explorer) |
+| `<leader>o` | Open oil.nvim |
+| `-` | Open parent directory in oil |
+| `<leader>ff` | Telescope find files |
+| `<leader>fg` | Telescope live grep |
+| `<leader>fb` | Telescope buffers |
+| `<leader>fh` | Telescope help tags |
+| `<leader>fr` | Telescope recent files |
+| `<leader>fc` | Telescope colorschemes |
+| `ff` | fff.nvim find files (fast) |
+| `fg` | fff.nvim live grep (fast) |
+| `fz` | fff.nvim fuzzy grep |
+| `fc` | fff.nvim search current word |
+
+### Harpoon (Quick File Marks)
+| Key | Action |
+|-----|--------|
+| `<leader>a` | Add current file to harpoon |
+| `<C-e>` | Toggle harpoon quick menu |
+| `<C-h>` | Jump to harpoon mark 1 |
+| `<C-j>` | Jump to harpoon mark 2 |
+| `<C-k>` | Jump to harpoon mark 3 |
+| `<C-l>` | Jump to harpoon mark 4 |
+| `<C-S-P>` | Previous harpoon mark |
+| `<C-S-N>` | Next harpoon mark |
+
+### Window Navigation (Alt to avoid harpoon conflict)
+| Key | Action |
+|-----|--------|
+| `<M-h>` | Navigate to left window |
+| `<M-j>` | Navigate to bottom window |
+| `<M-k>` | Navigate to top window |
+| `<M-l>` | Navigate to right window |
+| `<C-w>h/j/k/l` | Default window nav (backup) |
+
+### Tab Management (bufferline)
+| Key | Action |
+|-----|--------|
+| `<Tab>` | Next tab |
+| `<S-Tab>` | Previous tab |
+| `<Leader>1-5` | Go to tab 1-5 |
+| `<Leader>$` | Go to last tab |
+| `<Leader>x` | Pick tab to close |
+| `<Leader>X` | Close other tabs |
+| `<Leader>p` | Pick tab to switch |
+| `<Leader>tp` | Toggle pin current tab |
+| `<Leader>tn` | Create new tab |
+
+### LSP (via LspAttach - buffer local)
+| Key | Action |
+|-----|--------|
+| `gd` | Go to definition |
+| `gr` | Go to references |
+| `K` | Show hover information |
+| `<leader>ca` | Code actions |
+| `<leader>rn` | Rename symbol |
+| `<leader>d` | Show diagnostics float |
+| `[d` | Previous diagnostic |
+| `]d` | Next diagnostic |
+| `<leader>f` | Format buffer |
+| `<leader>vws` | Workspace symbol search |
+| `<C-h>` | Signature help (insert mode) |
+
+### Completion (nvim-cmp)
+| Key | Action |
+|-----|--------|
+| `<C-p>` | Select previous item |
+| `<C-n>` | Select next item |
+| `<C-y>` / `<CR>` | Confirm selection |
+| `<C-Space>` | Trigger completion |
+| `<Tab>` | Next item / expand snippet |
+| `<S-Tab>` | Previous item |
+
+### Git (vim-fugitive)
+| Key | Action |
+|-----|--------|
+| `<leader>gs` | Git status |
+| `<leader>gb` | Git blame |
+| `<leader>gd` | Git diff (vsplit) |
+
+### Terminal (toggleterm.nvim)
+| Key | Action |
+|-----|--------|
+| `<leader>t` | Toggle terminal |
+| `<C-\>` | Toggle terminal (insert/normal) |
+| `<M-h/j/k/l>` | Navigate from terminal to windows |
 
 ### Other
-- **Undo Tree**: `<leader>u` to toggle `undotree`
-- **Terminal**: `<C-\>` to open a floating terminal
-- **Format Code**: `<leader>f` to format current buffer
-- **LSP Hover**: `K` to show hover information
-- **LSP Definition**: `gd` to go to definition
-- **LSP References**: `gr` to show references
+| Key | Action |
+|-----|--------|
+| `<leader>w` | Save file |
+| `<leader>q` | Quit |
+| `<leader>h` | Clear search highlights |
+| `<leader>u` | Toggle undotree |
+| `<leader>s` | Search and replace word under cursor |
+| `<S-h>` | Previous buffer |
+| `<S-l>` | Next buffer |
+| `<leader>x` | Close buffer |
 
-### Tab Management
-- **Navigate Tabs**:
-  - `<Tab>` - Go to next tab
-  - `<S-Tab>` - Go to previous tab
-  - `<Leader>1-5` - Go to tab 1-5
-  - `<Leader>$` - Go to last tab
-- **Tab Operations**:
-  - `<Leader>x` - Pick tab to close
-  - `<Leader>X` - Close other tabs
-  - `<Leader>p` - Pick tab to switch to
-  - `<Leader>tp` - Toggle pin current tab
+### Visual/Insert Mode
+| Key | Action |
+|-----|--------|
+| `J` / `K` | Move selected lines down/up |
+| `<` / `>` | Indent left/right (keeps selection) |
+| `<C-s>` | Save file |
 
 ## 📂 Structure
 
 ```markdown
 ~/.config/nvim/
-├── init.lua              # Main entry point
+├── init.lua              # Main entry point (loads vasant module)
 ├── lazy-lock.json        # Plugin version lock file
 └── lua/
     └── vasant/
@@ -124,45 +210,56 @@
 - **nui.nvim**: UI components
 
 ### UI
-- **tokyonight.nvim**: Modern color scheme
+- **gruvbox.nvim**: Color scheme (soft contrast, dark)
 - **lualine.nvim**: Status line
-- **bufferline.nvim**: Buffer tabs
+- **bufferline.nvim**: Buffer tabs (tab mode)
 - **indent-blankline.nvim**: Indent guides
 - **nvim-colorizer.lua**: Color highlighting
+- **smear-cursor.nvim**: Smooth cursor animation
+- **noice.nvim**: Better UI for messages/cmdline
+- **alpha-nvim**: Startup dashboard
+- **which-key.nvim**: Keybinding hints
 
 ### Navigation
-- **neo-tree**: File explorer
+- **oil.nvim**: File explorer (replaces neo-tree)
 - **telescope.nvim**: Fuzzy finder
-- **harpoon**: Quick file navigation
+- **fff.nvim**: Fast fuzzy finder (Rust-based)
+- **harpoon**: Quick file navigation (v2, branch harpoon2)
 
 ### Development
-- **nvim-treesitter**: Syntax highlighting
+- **nvim-treesitter**: Syntax highlighting (main branch)
 - **nvim-lspconfig**: LSP configuration
-- **mason.nvim**: LSP installer
-- **lsp-zero.nvim**: LSP setup helper
+- **mason.nvim**: LSP/DAP/linter installer
+- **mason-lspconfig.nvim**: Mason integration
 - **nvim-cmp**: Autocompletion
-- **LuaSnip**: Snippets
+- **LuaSnip**: Snippet engine
+- **friendly-snippets**: Predefined snippets
+- **flutter-tools.nvim**: Flutter development
 
 ### Git
 - **vim-fugitive**: Git integration
-- **gitsigns.nvim**: Git signs in gutter
 
 ### Terminal
 - **toggleterm.nvim**: Terminal integration
 
+### Utilities
+- **undotree**: Visual undo history
+- **trouble.nvim**: Diagnostics list
+
 ## 🎨 Customization
 
 ### Colorscheme
-The configuration uses `tokyonight.nvim` as the default colorscheme. You can change it by modifying the theme in `lua/vasant/lazy.lua`.
+The configuration uses `gruvbox.nvim` with `soft` contrast and dark background. Change in `lua/vasant/lazy.lua`:
 
-Available variants:
-- `tokyonight-night` (default)
-- `tokyonight-storm`
-- `tokyonight-day`
-- `tokyonight-moon`
+```lua
+require("gruvbox").setup({
+    contrast = "soft", -- or "hard", ""
+})
+vim.cmd.colorscheme("gruvbox")
+```
 
 ### Adding New Plugins
-To add new plugins, edit `lua/vasant/lazy.lua` and add your plugin configuration following the same pattern:
+Edit `lua/vasant/lazy.lua` and add your plugin configuration:
 
 ```lua
 {
@@ -177,38 +274,58 @@ To add new plugins, edit `lua/vasant/lazy.lua` and add your plugin configuration
 ```
 
 ### Keybindings
-Customize keybindings in `lua/vasant/remap.lua`. The configuration uses `<leader>` as the main prefix key.
+Customize keybindings in `lua/vasant/remap.lua`. The configuration uses `<leader>` (Space) as the main prefix key.
+
+### Settings
+General Neovim settings in `lua/vasant/set.lua`.
 
 ## 🛠️ Requirements
 
-- Neovim >= 0.9.0
+- Neovim >= 0.11.0 (for native `vim.lsp.config` API)
 - Git
 - A Nerd Font (recommended for icons)
 - Node.js (for some LSP servers)
 - Python (for some plugins)
+- **Rust/Cargo** (for `fff.nvim` binary build)
 
 ## 🔍 Troubleshooting
 
 ### Common Issues
 
-1. **Plugin Installation Fails**
-   - Run `:Lazy clean`
-   - Run `:Lazy sync`
-   - Check your internet connection
+1. **Harpoon `BufModifiedSet` error**
+    ```bash
+    sed -i 's/BufModifiedSet/ModifiedSet/g' ~/.local/share/nvim/lazy/harpoon/lua/harpoon/ui.lua
+    ```
 
-2. **Colorscheme Not Working**
-   - Ensure `termguicolors` is enabled
-   - Check if your terminal supports true color
+2. **Plugin Installation Fails**
+    - Run `:Lazy clean`
+    - Run `:Lazy sync`
+    - Check your internet connection
 
-3. **LSP Not Working**
-   - Run `:Mason` to install LSP servers
-   - Check `:LspInfo` for server status
-   - Verify file type detection
+3. **fff.nvim fails to build**
+    ```bash
+    # Install Rust if not present
+    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+    # Then restart Neovim and run :Lazy sync
+    ```
 
-4. **Performance Issues**
-   - Check `:checkhealth`
-   - Disable heavy plugins if needed
-   - Consider using `lazy.nvim`'s lazy loading
+4. **Colorscheme Not Working**
+    - Ensure `termguicolors` is enabled (set in `set.lua`)
+    - Check if your terminal supports true color
+
+5. **LSP Not Working**
+    - Run `:Mason` to install LSP servers
+    - Check `:LspInfo` for server status
+    - Verify file type detection
+
+6. **Performance Issues**
+    - Check `:checkhealth`
+    - Disable heavy plugins if needed
+    - Consider using `lazy.nvim`'s lazy loading
+
+7. **Keymaps not working**
+    - Check for conflicts with `<C-h/j/k/l>` (used by harpoon)
+    - Window navigation uses `<M-h/j/k/l>` (Alt)
 
 ## 📝 License
 
@@ -217,187 +334,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🙏 Acknowledgments
 
 - [lazy.nvim](https://github.com/folke/lazy.nvim) for the amazing plugin manager
-- [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) for the beautiful theme
+- [gruvbox.nvim](https://github.com/ellisonleao/gruvbox.nvim) for the beautiful theme
+- [ThePrimeagen/harpoon](https://github.com/ThePrimeagen/harpoon) for quick file navigation
 - All plugin authors for their contributions
 
-# Vasant's Neovim Configuration
+---
 
-A modern, clean, and efficient Neovim configuration built with Lazy.nvim.
-
-## ⌨️ Keybindings
-
-### File Navigation
-- **File Explorer (Neo-tree)**:
-  - `<leader>e` - Toggle file explorer
-  - `<leader>o` - Focus file explorer
-  - `h` - Close node/go to parent
-  - `l` - Open node/file with window picker
-  - `v` - Open in vertical split
-  - `s` - Open in horizontal split
-  - `t` - Open in new tab
-  - `<cr>` or `o` - Open in new tab
-  - `O` - Open with window picker
-
-### Tab Management
-- **Navigation**:
-  - `<Tab>` - Next tab
-  - `<S-Tab>` - Previous tab
-  - `<Leader>1-5` - Go to tab 1-5
-  - `<Leader>$` - Go to last tab
-- **Operations**:
-  - `<Leader>x` - Pick tab to close
-  - `<Leader>X` - Close other tabs
-  - `<Leader>p` - Pick tab to switch to
-  - `<Leader>tp` - Toggle pin current tab
-  - `<Leader>tn` - Create new tab
-
-### LSP Features
-- **Code Navigation**:
-  - `gd` - Go to definition
-  - `K` - Show hover information
-  - `<leader>vws` - Workspace symbol search
-  - `<leader>vd` - Show diagnostics float
-  - `[d` - Next diagnostic
-  - `]d` - Previous diagnostic
-  - `<leader>vca` - Code actions
-  - `<leader>vrr` - Show references
-  - `<leader>vrn` - Rename symbol
-  - `<C-h>` - Show signature help (in insert mode)
-
-### Completion
-- **Code Completion**:
-  - `<C-p>` - Select previous item
-  - `<C-n>` - Select next item
-  - `<C-y>` or `<CR>` - Confirm selection
-  - `<C-Space>` - Trigger completion
-  - `<Tab>` - Next item/expand snippet
-  - `<S-Tab>` - Previous item
-
-### AI Assistant (Codeium)
-- **AI Suggestions**:
-  - `<C-g>` - Accept suggestion
-  - `<C-;>` - Next suggestion
-  - `<C-,>` - Previous suggestion
-  - `<C-x>` - Clear suggestions
-
-### File Operations (in Neo-tree)
-- **File Management**:
-  - `a` - Add file
-  - `A` - Add directory
-  - `d` - Delete
-  - `r` - Rename
-  - `y` - Copy to clipboard
-  - `x` - Cut to clipboard
-  - `p` - Paste from clipboard
-  - `c` - Copy
-  - `m` - Move
-  - `q` - Close window
-  - `R` - Refresh
-  - `?` - Show help
-
-### Other Tools
-- **Git**:
-  - `<leader>gs` - Git status
-- **Undo Tree**:
-  - `<leader>u` - Toggle undo tree
-- **Terminal**:
-  - Built-in terminal support (ToggleTerm)
-
-## Features
-
-### Core Features
-- **Modern UI**: Clean and minimal interface with Tokyo Night theme
-- **File Explorer**: Neo-tree with intuitive navigation and file operations
-- **Status Line**: Lualine with custom styling
-- **Buffer Management**: Bufferline for tab-like buffer navigation
-- **Indent Guides**: Visual indent guides with scope highlighting
-- **Color Preview**: Real-time color code highlighting
-- **Fuzzy Finder**: Telescope for efficient file and content search
-- **Git Integration**: Fugitive for Git operations
-- **Terminal**: ToggleTerm for integrated terminal access
-- **Undo History**: Visual undo tree
-
-### Enhanced Development Features
-- **Advanced Syntax Highlighting**: 
-  - Treesitter with support for multiple languages
-  - Incremental selection and text object manipulation
-  - Better error and warning highlighting
-- **LSP and Autocompletion**:
-  - Language Server Protocol support
-  - Intelligent code completion
-  - Snippet support
-  - Code actions and diagnostics
-- **AI Code Assistant**:
-  - Codeium integration for AI-powered code suggestions
-  - Smart code completion
-  - Context-aware suggestions
-- **Diagnostics and Troubleshooting**:
-  - Trouble.nvim for better error visualization
-  - Quick navigation to errors and warnings
-  - Workspace diagnostics
-
-### Key Features
-- **File Explorer**:
-  - `<leader>e` - Toggle file explorer
-  - `<leader>o` - Focus file explorer
-  - Intuitive navigation with `h`, `l`, `v`, `s`
-  - File operations: add, delete, rename, copy, paste
-  - Auto-close on file open
-
-- **AI Code Assistant**:
-  - `<C-g>` - Accept suggestion
-  - `<C-;>` - Next suggestion
-  - `<C-,>` - Previous suggestion
-  - `<C-x>` - Clear suggestions
-
-- **Diagnostics**:
-  - `<leader>xx` - Toggle trouble window
-  - `<leader>xw` - Show workspace diagnostics
-  - `<leader>xd` - Show document diagnostics
-  - `<leader>xq` - Show quickfix list
-  - `<leader>xl` - Show loclist
-
-## Installation
-
-1. Clone this repository:
-```bash
-git clone https://github.com/yourusername/nvim-config.git ~/.config/nvim
-```
-
-2. Install dependencies:
-```bash
-# Install Lazy.nvim
-git clone --filter=blob:none https://github.com/folke/lazy.nvim.git --branch=stable ~/.local/share/nvim/lazy/lazy.nvim
-```
-
-3. Start Neovim and let Lazy.nvim install the plugins:
-```bash
-nvim
-```
-
-## Requirements
-
-- Neovim 0.9.0 or higher
-- Git
-- A Nerd Font (recommended for icons)
-
-## Customization
-
-The configuration is modular and easy to customize. Key files:
-- `lua/vasant/lazy.lua` - Plugin configuration
-- `lua/vasant/remap.lua` - Key mappings
-- `lua/vasant/set.lua` - Settings
-
-## License
-
-MIT
-
-### Visual Features
-- Tab indicators for modified files
-- LSP diagnostics in tabs
-- File icons and Git status
-- Hover preview
-- Slanted separators for modern look
-- Auto-truncation for long filenames
-- Special section for file explorer
-- Tab pinning support
+> **Note**: This config uses native Neovim 0.11+ LSP API (`vim.lsp.config`/`vim.lsp.enable`). If you're on older Neovim, update or use the `lsp-zero` branch.
