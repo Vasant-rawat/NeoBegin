@@ -468,8 +468,14 @@ require("lazy").setup({
             vim.lsp.config('typescript_ls', {
                 cmd = { 'typescript-language-server', '--stdio' },
                 filetypes = { 'typescript', 'typescriptreact', 'javascript', 'javascriptreact' },
-                root_dir = function(fname)
-                    return vim.fs.dirname(vim.fs.find({ 'package.json', 'tsconfig.json', 'jsconfig.json' }, { upward = true, path = fname })[1])
+                root_dir = function(bufnr, callback)
+                    local fname = vim.api.nvim_buf_get_name(bufnr)
+                    if fname == '' then
+                        callback(nil)
+                        return
+                    end
+                    local root = vim.fs.find({ 'package.json', 'tsconfig.json', 'jsconfig.json' }, { upward = true, path = fname })[1]
+                    callback(root and vim.fs.dirname(root) or vim.fs.dirname(fname))
                 end,
                 single_file_support = true,
             })
