@@ -286,7 +286,7 @@ General Neovim settings in `lua/vasant/set.lua`.
 - A Nerd Font (recommended for icons)
 - Node.js (for some LSP servers)
 - Python (for some plugins)
-- **Rust/Cargo** (for `fff.nvim` binary build)
+- **Rust/Cargo** (optional; only needed if `fff.nvim` must build its binary from source)
 
 ## 🔍 Troubleshooting
 
@@ -303,11 +303,8 @@ General Neovim settings in `lua/vasant/set.lua`.
     - Check your internet connection
 
 3. **fff.nvim fails to build**
-    ```bash
-    # Install Rust if not present
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-    # Then restart Neovim and run :Lazy sync
-    ```
+    - `fff.nvim` first tries to download a prebuilt binary.
+    - If that fails and no Rust toolchain is installed, install Rust/Cargo and run `:Lazy sync` again.
 
 4. **Colorscheme Not Working**
     - Ensure `termguicolors` is enabled (set in `set.lua`)
