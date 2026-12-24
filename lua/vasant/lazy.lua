@@ -515,13 +515,20 @@ require("lazy").setup({
         event = "VeryLazy",
         opts = {
             -- Rich Presence aesthetics
-            main_image = "neovim",
+            main_image = "language",   -- "neovim" or "language" or "file"
             show_time = true,
             client_id = "1585605538303967236",
 
             -- Custom images/assets
             neovim_image_text = "The One True Text Editor",
             enable_line_number = true,
+
+            -- File assets for custom icons by extension
+            file_assets = {
+                -- ["main.py"] = { name = "Python", asset = "python" },
+                -- ["package.json"] = { name = "Node", asset = "nodejs" },
+                -- [".git/config"] = { name = "Git", asset = "git" },
+            },
 
             -- Text formatting for beautiful presence
             editing_text = "Editing %s",
