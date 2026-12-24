@@ -511,6 +511,14 @@ require("lazy").setup({
         end
     },
     {
+        "andweeb/presence.nvim",
+        event = "VeryLazy",
+        opts = {
+            main_image = "neovim",
+            show_time = true,
+        },
+    },
+    {
         "goolord/alpha-nvim",
         event = "VimEnter",
         config = function()
