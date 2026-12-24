@@ -514,9 +514,31 @@ require("lazy").setup({
         "andweeb/presence.nvim",
         event = "VeryLazy",
         opts = {
+            -- Rich Presence aesthetics
             main_image = "neovim",
             show_time = true,
             client_id = "1585605538303967236",
+
+            -- Custom images/assets
+            neovim_image_text = "The One True Text Editor",
+            enable_line_number = true,
+
+            -- Text formatting for beautiful presence
+            editing_text = "Editing %s",
+            file_explorer_text = "Browsing %s",
+            git_commit_text = "Committing changes",
+            plugin_manager_text = "Managing plugins",
+            reading_text = "Reading %s",
+            workspace_text = "Working on %s",
+
+            -- Buttons (add clickable links)
+            buttons = {
+                { label = "GitHub", url = "https://github.com/Vasant-rawat" },
+                { label = "Neovim", url = "https://neovim.io" },
+            },
+
+            -- Debounce to avoid RPC spamming
+            debounce_timeout = 5,
         },
     },
     {
