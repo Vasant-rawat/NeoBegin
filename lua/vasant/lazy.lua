@@ -516,7 +516,7 @@ require("lazy").setup({
         opts = {
             main_image = "neovim",
             show_time = true,
-            client_id = "1285798300632612987",
+            client_id = "1585605538303967236",
         },
     },
     {
