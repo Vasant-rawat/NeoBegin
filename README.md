@@ -32,7 +32,7 @@
 - **Terminal Integration**: `toggleterm.nvim`
 - **Undo History**: `undotree`
 - **Quick File Marks**: `harpoon` v2
-- **Modern UI**: `gruvbox.nvim` theme with `lualine.nvim` and `bufferline.nvim`
+- **Modern UI**: `moonfly` theme with `lualine.nvim` and `bufferline.nvim`
 - **Indent Guides**: `indent-blankline.nvim` for better code readability
 - **Color Highlighting**: `nvim-colorizer.lua` for CSS and color codes
 - **Smear Cursor**: `smear-cursor.nvim` for smooth cursor animation
@@ -210,7 +210,7 @@
 - **nui.nvim**: UI components
 
 ### UI
-- **gruvbox.nvim**: Color scheme (soft contrast, dark)
+- **vim-moonfly-colors**: Moonfly color scheme
 - **lualine.nvim**: Status line
 - **bufferline.nvim**: Buffer tabs (tab mode)
 - **indent-blankline.nvim**: Indent guides
@@ -249,13 +249,10 @@
 ## 🎨 Customization
 
 ### Colorscheme
-The configuration uses `gruvbox.nvim` with `soft` contrast and dark background. Change in `lua/vasant/lazy.lua`:
+The configuration uses the Moonfly color scheme. Change in `lua/vasant/lazy.lua`:
 
 ```lua
-require("gruvbox").setup({
-    contrast = "soft", -- or "hard", ""
-})
-vim.cmd.colorscheme("gruvbox")
+vim.cmd.colorscheme("moonfly")
 ```
 
 ### Adding New Plugins
@@ -331,7 +328,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 🙏 Acknowledgments
 
 - [lazy.nvim](https://github.com/folke/lazy.nvim) for the amazing plugin manager
-- [gruvbox.nvim](https://github.com/ellisonleao/gruvbox.nvim) for the beautiful theme
+- [vim-moonfly-colors](https://github.com/bluz71/vim-moonfly-colors) for the theme
 - [ThePrimeagen/harpoon](https://github.com/ThePrimeagen/harpoon) for quick file navigation
 - All plugin authors for their contributions
 

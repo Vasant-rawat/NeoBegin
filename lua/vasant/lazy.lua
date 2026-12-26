@@ -46,14 +46,12 @@ require("lazy").setup({
 
     -- Colors
     {
-        "ellisonleao/gruvbox.nvim",
+        "bluz71/vim-moonfly-colors",
+        name = "moonfly",
+        lazy = false,
         priority = 1000,
         config = function()
-            vim.o.background = "dark"
-            require("gruvbox").setup({
-                contrast = "soft",
-            })
-            vim.cmd.colorscheme("gruvbox")
+            vim.cmd.colorscheme("moonfly")
         end,
     },
     -- Status Line
