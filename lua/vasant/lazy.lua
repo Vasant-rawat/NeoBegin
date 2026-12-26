@@ -67,17 +67,6 @@ require("lazy").setup({
                     component_separators = { left = "|", right = "|" },
                     section_separators = { left = "", right = "" },
                 },
-    {
-
-        "ajbucci/ipynb.nvim",
-        dependencies = {
-            "nvim-treesitter/nvim-treesitter",
-            "neovim/nvim-lspconfig",
-            -- "nvim-tree/nvim-web-devicons", -- optional, for language icons
-            -- "folke/snacks.nvim", -- optional, for inline images
-        },
-        opts = {},
-    },
             })
         end,
     },
@@ -611,7 +600,6 @@ require("lazy").setup({
         },
     },
     {
-
         "ajbucci/ipynb.nvim",
         dependencies = {
             "nvim-treesitter/nvim-treesitter",
